@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0e625b">
+  <meta name="color-scheme" content="light">
+  <title>Iubire Pentru Viață – Sprijin psihologic</title>
+  <style>
+    :root {
+      --brand: #0e625b;
+      --brand-dark: #084b46;
+      --brand-soft: #e7f3f0;
+      --ink: #173330;
+      --muted: #526b67;
+      --line: #d7e5e1;
+      --surface: #ffffff;
+      --page: #f3f7f6;
+      --disabled: #edf1f0;
+      --focus: #e5a928;
+      --shadow: 0 8px 24px rgba(18, 59, 54, .08);
+    }
+    * { box-sizing: border-box; }
+    html { min-height: 100%; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0; min-height: 100vh; background: var(--page); color: var(--ink);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      font-size: 18px; line-height: 1.5;
+    }
+    .hero {
+      color: #fff; background: linear-gradient(135deg, var(--brand-dark), var(--brand));
+      padding: clamp(26px, 5vw, 48px) 20px 34px; text-align: center;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 10px; font-size: 15px;
+      font-weight: 750; letter-spacing: .035em; text-transform: uppercase;
+    }
+    .brand-mark {
+      display: inline-grid; place-items: center; width: 42px; height: 42px;
+      border-radius: 14px; background: rgba(255,255,255,.15); font-size: 24px;
+    }
+    h1 { margin: 16px 0 8px; font-size: clamp(30px, 5vw, 42px); line-height: 1.12; }
+    .hero p { margin: 0 auto; max-width: 650px; font-size: clamp(17px, 2.4vw, 20px); color: #e7f4f1; }
+    main { width: min(1120px, 100%); margin: 0 auto; padding: 26px clamp(14px, 3vw, 28px) 42px; }
+    .welcome {
+      display: flex; gap: 16px; align-items: flex-start; background: var(--brand-soft);
+      border: 1px solid #c9e2dc; border-radius: 18px; padding: 18px 20px;
+      margin-bottom: 28px;
+    }
+    .welcome-icon { flex: 0 0 auto; font-size: 28px; line-height: 1.2; }
+    .welcome strong { display: block; font-size: 20px; margin-bottom: 3px; }
+    .welcome p { margin: 0; color: #355a55; font-size: 17px; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 12px; margin: 0 2px 16px; }
+    h2 { margin: 0; font-size: clamp(23px, 3vw, 28px); line-height: 1.2; }
+    .count { color: var(--muted); font-size: 15px; white-space: nowrap; }
+    .directory { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .psychologist {
+      min-width: 0; background: var(--surface); border: 1px solid var(--line);
+      border-radius: 20px; padding: clamp(17px, 2.4vw, 23px); box-shadow: var(--shadow);
+    }
+    .person-heading { display: flex; align-items: center; gap: 13px; margin-bottom: 17px; }
+    .avatar {
+      display: grid; place-items: center; flex: 0 0 48px; height: 48px; border-radius: 16px;
+      background: var(--brand-soft); color: var(--brand-dark); font-size: 23px; font-weight: 800;
+    }
+    .person-name { margin: 0; font-size: clamp(20px, 2.5vw, 23px); line-height: 1.25; overflow-wrap: anywhere; }
+    .person-label { color: var(--muted); font-size: 15px; margin-top: 2px; }
+    .sessions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .session {
+      min-width: 0; min-height: 116px; display: flex; flex-direction: column; justify-content: center;
+      align-items: flex-start; gap: 5px; padding: 15px; border: 0; border-radius: 15px;
+      background: var(--brand); color: #fff; text-decoration: none; text-align: left;
+      font: inherit; cursor: pointer; touch-action: manipulation;
+      transition: background .15s ease, transform .15s ease;
+    }
+    .session:hover { background: var(--brand-dark); }
+    .session:active { transform: scale(.985); }
+    .session:focus-visible { outline: 4px solid var(--focus); outline-offset: 3px; }
+    .session .day { font-size: 17px; font-weight: 750; line-height: 1.25; }
+    .session .time { font-size: 25px; font-weight: 800; line-height: 1.15; letter-spacing: .01em; }
+    .session .action { font-size: 15px; font-weight: 650; margin-top: 3px; }
+    .session.disabled {
+      background: var(--disabled); color: #52635f; cursor: not-allowed;
+      border: 1px dashed #c5d1cd; box-shadow: none;
+    }
+    .session.disabled .action { font-weight: 600; }
+    .help {
+      margin-top: 26px; padding: 20px; border-radius: 18px; background: #fff;
+      border: 1px solid var(--line); text-align: center;
+    }
+    .help strong { display: block; font-size: 20px; margin-bottom: 4px; }
+    .help p { margin: 0; color: var(--muted); font-size: 17px; }
+    footer { padding: 0 18px 28px; text-align: center; color: var(--muted); font-size: 14px; }
+    .error {
+      margin: 16px 0; padding: 16px; border: 2px solid #b42318; border-radius: 14px;
+      background: #fff1f0; color: #7a271a; font-weight: 650;
+    }
+    @media (max-width: 680px) {
+      body { font-size: 17px; }
+      .directory { grid-template-columns: 1fr; gap: 14px; }
+      main { padding-top: 18px; }
+      .psychologist { padding: 18px; }
+      .session { min-height: 112px; }
+    }
+    @media (max-width: 390px) {
+      .sessions { grid-template-columns: 1fr; }
+      .session { min-height: 94px; }
+      .hero { padding-left: 16px; padding-right: 16px; }
+      .welcome { padding: 15px; }
+    }
+    @media (min-width: 681px) and (max-width: 900px) {
+      .directory { gap: 14px; }
+      .sessions { grid-template-columns: 1fr; }
+      .session { min-height: 88px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">♡</span><span>Iubire Pentru Viață · Psiho Onco</span></div>
+    <h1>Suntem aici pentru tine</h1>
+    <p>Sprijin psihologic online, într-un mod simplu și sigur.</p>
+  </header>
+
+  <main>
+    <section class="welcome" aria-label="Instrucțiuni">
+      <div class="welcome-icon" aria-hidden="true">👋</div>
+      <div>
+        <strong>Bine ai venit!</strong>
+        <p>Alege psihologul și ora la care ai programarea, apoi apasă „Conectează-te”. Dacă ai nevoie de ajutor, roagă personalul medical să te îndrume.</p>
+      </div>
+    </section>
+
+    <div class="section-heading">
+      <h2>Psihologii noștri</h2>
+      <span class="count" id="psychologist-count">6 psihologi</span>
+    </div>
+
+    <div id="app-error" class="error" role="alert" hidden></div>
+    <div id="psychologists" class="directory" aria-live="polite"></div>
+
+    <section class="help">
+      <strong>Ai nevoie de ajutor?</strong>
+      <p>Personalul medical te poate ajuta să găsești programarea potrivită și să pornești apelul.</p>
+    </section>
+  </main>
+
+  <footer>
+    Ședințele sunt individuale. Pentru intimitatea ta, folosește căști și alege un spațiu liniștit.
+  </footer>
+
+<script>
+/*
+ * CONFIGURARE – editează numai datele de mai jos.
+ * Păstrează exact 6 psihologi și 2 intervale pentru fiecare.
+ * Pentru un interval neconfigurat, lasă link: "".
+ * Linkul trebuie să fie de forma https://meet.google.com/xxx-yyyy-zzz
+ */
+const PSYCHOLOGISTS = [
+  { name: "Psiholog 1", sessions: [
+    { day: "Luni", time: "10:00", link: "" },
+    { day: "Luni", time: "11:00", link: "" }
+  ]},
+  { name: "Psiholog 2", sessions: [
+    { day: "Marți", time: "10:00", link: "" },
+    { day: "Marți", time: "11:00", link: "" }
+  ]},
+  { name: "Psiholog 3", sessions: [
+    { day: "Miercuri", time: "10:00", link: "" },
+    { day: "Miercuri", time: "11:00", link: "" }
+  ]},
+  { name: "Psiholog 4", sessions: [
+    { day: "Joi", time: "10:00", link: "" },
+    { day: "Joi", time: "11:00", link: "" }
+  ]},
+  { name: "Psiholog 5", sessions: [
+    { day: "Vineri", time: "10:00", link: "" },
+    { day: "Vineri", time: "11:00", link: "" }
+  ]},
+  { name: "Psiholog 6", sessions: [
+    { day: "Sâmbătă", time: "10:00", link: "" },
+    { day: "Sâmbătă", time: "11:00", link: "" }
+  ]}
+];
+
+function isValidMeetLink(value) {
+  if (typeof value !== "string" || !value.trim()) return false;
+  try {
+    const url = new URL(value.trim());
+    return url.protocol === "https:" &&
+      url.hostname.toLowerCase() === "meet.google.com" &&
+      /^\/[a-z]{3}-[a-z]{4}-[a-z]{3}\/?$/i.test(url.pathname);
+  } catch (error) {
+    return false;
+  }
+}
+
+function createTextElement(tag, className, text) {
+  const element = document.createElement(tag);
+  if (className) element.className = className;
+  element.textContent = text;
+  return element;
+}
+
+function createSessionControl(session, personName, index) {
+  const validLink = isValidMeetLink(session.link);
+
+  if (validLink) {
+    const link = document.createElement("a");
+    link.className = "session";
+    link.href = session.link.trim();
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.setAttribute("aria-label", `Conectează-te la ședința cu ${personName}, ${session.day}, ora ${session.time}`);
+    link.append(
+      createTextElement("span", "day", session.day),
+      createTextElement("span", "time", session.time),
+      createTextElement("span", "action", "Conectează-te ↗")
+    );
+    return link;
+  }
+
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "session disabled";
+  button.disabled = true;
+  button.setAttribute("aria-label", `Interval indisponibil: ${personName}, ${session.day}, ora ${session.time}`);
+  button.append(
+    createTextElement("span", "day", session.day || `Interval ${index + 1}`),
+    createTextElement("span", "time", session.time || "—"),
+    createTextElement("span", "action", "Programare indisponibilă")
+  );
+  return button;
+}
+
+function renderApp() {
+  const root = document.getElementById("psychologists");
+  const errorBox = document.getElementById("app-error");
+  root.replaceChildren();
+  errorBox.hidden = true;
+
+  if (!Array.isArray(PSYCHOLOGISTS) || PSYCHOLOGISTS.length !== 6) {
+    errorBox.textContent = "Configurare incompletă: aplicația trebuie să conțină exact 6 psihologi.";
+    errorBox.hidden = false;
+    return;
+  }
+
+  let totalSessions = 0;
+  PSYCHOLOGISTS.forEach((person, personIndex) => {
+    if (!person || typeof person.name !== "string" || !Array.isArray(person.sessions) || person.sessions.length !== 2) {
+      throw new Error(`Configurație invalidă pentru psihologul ${personIndex + 1}. Fiecare psiholog trebuie să aibă nume și exact două intervale.`);
+    }
+
+    const card = document.createElement("section");
+    card.className = "psychologist";
+    card.setAttribute("aria-labelledby", `psychologist-${personIndex}`);
+
+    const heading = document.createElement("div");
+    heading.className = "person-heading";
+    heading.append(
+      createTextElement("div", "avatar", String(personIndex + 1)),
+    );
+    const nameGroup = document.createElement("div");
+    nameGroup.append(
+      createTextElement("h3", "person-name", person.name),
+      createTextElement("div", "person-label", "Ședințe individuale")
+    );
+    nameGroup.querySelector("h3").id = `psychologist-${personIndex}`;
+    heading.appendChild(nameGroup);
+    card.appendChild(heading);
+
+    const sessions = document.createElement("div");
+    sessions.className = "sessions";
+    person.sessions.forEach((session, sessionIndex) => {
+      if (!session || typeof session !== "object") {
+        throw new Error(`Interval invalid pentru ${person.name}, poziția ${sessionIndex + 1}.`);
+      }
+      sessions.appendChild(createSessionControl(session, person.name, sessionIndex));
+      totalSessions += 1;
+    });
+    card.appendChild(sessions);
+    root.appendChild(card);
+  });
+
+  document.getElementById("psychologist-count").textContent =
+    `${PSYCHOLOGISTS.length} psihologi · ${totalSessions} intervale`;
+}
+
+try {
+  renderApp();
+} catch (error) {
+  const errorBox = document.getElementById("app-error");
+  errorBox.textContent = `Eroare în configurarea aplicației: ${error.message}`;
+  errorBox.hidden = false;
+  document.getElementById("psychologists").replaceChildren();
+  console.error(error);
+}
+</script>
+</body>
+</html>
